@@ -27,9 +27,10 @@
     casks = [
       "vorssaint"
       "helium-browser"
-      "impactor"
+      #"impactor"
       "tailscale-app"
       "whatsapp"
+      "telegram"
     ];
   };
 
@@ -39,15 +40,15 @@
    };
 
   # jankyborders
-  services.jankyborders = {
-    enable = true;
-    active_color = "0xc0ebbcba"; 
-    inactive_color = "0xc06e6a86";
-    background_color = "0x30191724";   
-    width = 5.0; 
-    style = "round";
-    hidpi = true;
-  };
+#  services.jankyborders = {
+#    enable = true;
+#    active_color = "0xc0ebbcba"; 
+#    inactive_color = "0xc06e6a86";
+#    background_color = "0x30191724";   
+#    width = 5.0; 
+#    style = "round";
+#    hidpi = true;
+#  };
 
   system.defaults = {
     SoftwareUpdate.AutomaticallyInstallMacOSUpdates = false;
@@ -121,7 +122,7 @@
         "/Users/${username}/Applications/Immich.app"
         "/Users/${username}/Applications/Home Manager Apps/Signal.app"
         "/Applications/WhatsApp.app"
-        "/Users/${username}/Applications/Home Manager Apps/Telegram.app"
+        "/Applications/Telegram.app"
         "/System/Applications/Notes.app"
         "/System/Applications/System Settings.app"
       ];

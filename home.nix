@@ -7,6 +7,7 @@
     android-tools
     cmatrix
     fastfetch
+    go
     pass
     tmux
     tree
@@ -14,9 +15,8 @@
     ghostty-bin
     zed-editor
     localsend
-    ice-bar
     iina
-    telegram-desktop
+    supersonic
     signal-desktop
   ];
 
