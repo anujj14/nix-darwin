@@ -44,7 +44,7 @@ These strings are **mine**, not yours. Change them or the rebuild fails:
 
 | File | What | Change to |
 |---|---|---|
-| `flake.nix` | `darwinConfigurations."anuj-macbook"` | your hostname |
+| `flake.nix` | `darwinConfigurations."anuj-macbookair"` | your hostname |
 | `flake.nix` | `username = "anujpokhriyal"` | your short username |
 | `modules/git.nix` | `programs.git.settings.user` (`Name`/`Email`/`Signing Key`) | your git identity |
 
@@ -76,9 +76,9 @@ cd ~/nix-darwin
 
 ### 4. First switch
 ```bash
-nix --extra-experimental-features "nix-command flakes" run nix-darwin -- switch --flake .#anuj-macbook
+nix --extra-experimental-features "nix-command flakes" run nix-darwin -- switch --flake .#anuj-macbookair
 ```
-(replace `anuj-macbook` with the hostname from step 0)
+(replace `anuj-macbookair` with the hostname from step 0)
 
 First run is slow — it's compiling/downloading your whole system. Subsequent runs are seconds. After it finishes:
 ```bash
@@ -108,14 +108,14 @@ Just import it via `Settings -> Data -> Restore -> Import from file`.
 ### Apply changes after editing the flake
 ```bash
 cd ~/nix-darwin
-sudo darwin-rebuild switch --flake .#anuj-macbook
+sudo darwin-rebuild switch --flake .#anuj-macbookair
 ```
 Idempotent — Nix computes the diff and only touches what changed.
 
 ### Update inputs (bump `flake.lock`)
 ```bash
 nix flake update --flake .
-darwin-rebuild switch --flake .#anuj-macbook
+darwin-rebuild switch --flake .#anuj-macbookair
 git add flake.lock && git commit -m "chore: bump flake inputs"
 ```
 `flake.lock` is the reproducibility contract — always commit it. Do this every week or two to pull fresh `nixpkgs-unstable`.
@@ -136,7 +136,7 @@ nix-collect-garbage --delete-older-than 14d
 ### Quick reference
 | Task | Command |
 |---|---|
-| Apply changes | `darwin-rebuild switch --flake .#anuj-macbook` |
+| Apply changes | `darwin-rebuild switch --flake .#anuj-macbookair` |
 | Update all inputs | `nix flake update --flake .` |
 | Rollback | `darwin-rebuild --rollback` |
 | List generations | `darwin-rebuild --list-generations` |
