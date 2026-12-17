@@ -15,7 +15,7 @@
   let 
     username = "anujpokhriyal";
   in {
-    darwinConfigurations."anuj-macbook" = darwin.lib.darwinSystem {
+    darwinConfigurations."anuj-macbookair" = darwin.lib.darwinSystem {
       specialArgs = { inherit username; };
       modules = [
         nix-homebrew.darwinModules.nix-homebrew
